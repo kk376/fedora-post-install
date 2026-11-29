@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fedora Post-Install Setup Script
 # Author: Kushagra Kumar
-# Version: 9.0.0
+# Version: 10.0.0
 
 # ==============================================================================
 # Configuration & Flags
@@ -18,7 +18,7 @@ fi
 : "${BACKUP_DIR:=$HOME/.config/fedora-setup-backups/$(date +%Y%m%d_%H%M%S)}"
 : "${LOG_FILE:=$HOME/.local/state/fedora-setup/setup-$(date +%Y%m%d_%H%M%S).log}"
 : "${RUN_TMP_DIR:=}"
-: "${SCRIPT_VERSION:=9.0.0}"
+: "${SCRIPT_VERSION:=10.0.0}"
 : "${PROFILE:=workstation}"
 : "${DEV_TYPE:=all}"
 PROFILE_SPECIFIED=false

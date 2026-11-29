@@ -72,7 +72,7 @@ get_profile_steps() {
 }
 
 echo "================================================================"
-echo "TEST SUITE: Profile Integrity & Execution Order (v9.0.0)"
+echo "TEST SUITE: Profile Integrity & Execution Order (v10.0.0)"
 echo "Target Script: $SCRIPT_PATH"
 echo "================================================================"
 

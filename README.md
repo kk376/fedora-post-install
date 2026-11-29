@@ -24,15 +24,12 @@ Built from years of actual Fedora usage, covering the things I find myself setti
 
 ---
 
-## What's New in v9.0.0
+## What's New in v10.0.0
 
-- **Modular Architecture & Self-Bootstrapper**: Split into 23 source modules under `src/` driven by a lean self-bootstrapping `setup.sh` entrypoint.
-- **Interactive 4-Tier Debloat Engine (`setup_debloat`)**: Interactively suppresses unnecessary background daemons (`rygel`, `cups-browsed`, `ModemManager`), removes desktop clutter and heavy office suites, reclaims idle RAM (`gnome-software`/`PackageKit`), and optionally disables DNF weak dependencies.
-- **Encrypted DNS-over-TLS (DoT)**: System-wide encrypted DNS resolution via `systemd-resolved` drop-ins with SNI hostname verification across Cloudflare, Quad9, and Google.
-- **Fedora Typography & Variable Fonts**: Integrated GNOME Adwaita typography (`adwaita-sans-fonts`, `adwaita-mono-fonts`), variable Noto fonts, and COLRv1 color emoji.
-- **Mesa Vulkan Video & NVIDIA Power Daemons**: Added `mesa-vulkan-drivers-freeworld` swap for hardware Vulkan Video acceleration, and enabled `nvidia-suspend`/`hibernate`/`resume` units for suspend/resume reliability.
-- **D3cold Hybrid GPU Sleep**: Full 4-variable environment profile enabling discrete NVIDIA GPUs to enter true low-power sleep on laptops.
-- **Native Fedora PostgreSQL**: Switched from brittle external PGDG yum repositories to official native Fedora packages.
+- **Hardware-Agnostic & VM/Container-Safe Detection**: Detects VMs, containers, chassis battery presence (`is_system_battery_present`), Bluetooth, and Btrfs; skips host power/ZRAM/GPU driver steps inside containers and skips TLP on desktops/VMs.
+- **Intel & Hybrid GPU Refinements**: Selects `libva-intel-driver` (`i965`) vs `intel-media-driver` (`iHD`) by PCI ID (`intel_vaapi_driver_for_pci`), gates AMD Freeworld Mesa swaps behind confirmation, adds legacy Kepler NVIDIA notices, and surfaces Secure Boot `mokutil` MOK enrollment steps.
+- **Runtime, Temp Dir & Restore Hardening**: Scopes run temp files under `init_run_tmp_dir()` / `cleanup_run_tmp()`, moves live logs to `~/.local/state/fedora-setup/`, and hardens `backup_file()` / `restore_backups()` target validation and `04_shell.sh` idempotency.
+- **Expanded CI & Community Standards**: Adds Fedora container matrix (`latest`, `42`, `rawhide`), standalone `dist/setup.sh` bundle verification, all-profile dry-run checks, and GitHub community health files (`CODE_OF_CONDUCT.md`, `SECURITY.md`, `ACCESSIBILITY.md`, issue/PR templates).
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
 

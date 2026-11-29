@@ -2,7 +2,7 @@
 # ==============================================================================
 # Fedora Post-Install Setup Script
 # Author: Kushagra Kumar
-# Version: 9.0.0
+# Version: 10.0.0
 # Repository: https://github.com/kk376/fedora-post-install
 # ==============================================================================
 

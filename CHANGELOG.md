@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 Follows semantic versioning: MAJOR.MINOR.PATCH
 
+## [v10.0.0] - 2026-11-29
+
+### Added
+
+- **VM, Container, and Hardware Capability Detection**: Added `IS_VM`, `IS_CONTAINER`, `HAS_BLUETOOTH`, `HAS_BTRFS`, and `is_system_battery_present()` checks so container runs skip host power/ZRAM/kernel-GPU driver steps and non-laptop chassis skip `TLP`.
+- **PCI-Aware Intel VA-API Selection**: Added `intel_vaapi_driver_for_pci()` to choose `libva-intel-driver` (`i965`) on legacy Gen4–Gen7.5 Intel GPUs and `intel-media-driver` (`iHD`) on newer GPUs.
+- **Scoped Run Temp Directory & State Logging**: Added `init_run_tmp_dir()` / `cleanup_run_tmp()` lifecycle cleanup and moved live `LOG_FILE` output from `/tmp` to `~/.local/state/fedora-setup/` (skipped in `--dry-run`).
+- **GitHub Community Standards & CI Matrix**: Added `.github/CODE_OF_CONDUCT.md`, `.github/SECURITY.md`, `.github/ACCESSIBILITY.md`, issue/PR templates, updated `CONTRIBUTING.md`, and expanded CI to test across Fedora `latest`, `42`, and `rawhide` plus standalone `dist/setup.sh` bundle and all-profile checks.
+
+### Changed
+
+- **Hardware-Agnostic Driver & Audio Gating**: Gated WirePlumber Bluetooth tuning (`HAS_BLUETOOTH`), GDM Bluetooth audio workaround (`id gdm`), AMD Mesa Freeworld Vulkan/VA-API swap confirmation, legacy Kepler NVIDIA warning, Secure Boot `mokutil` MOK instructions, and laptop-only D3cold hybrid GPU prompts.
+- **Temp Dir, Shell Idempotency & Restore Hardening**: Hardened `setup.sh` bootstrap temp directory permissions (`0700`) and trap handling, `04_shell.sh` idempotency, `jq` quoting, and `restore_backups()` target validation (`_is_valid_restore_target()`, `_restore_single_file()`, `_find_latest_backup_dir()`).
+
 ## [v9.0.0] - 2026-11-17
 
 ### Added

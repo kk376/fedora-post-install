@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2016,SC2088
 # ==============================================================================
-# Test Suite: COPR & Fonts Subsystem (v9.0.0)
+# Test Suite: COPR & Fonts Subsystem (v10.0.0)
 # Covers:
 #   1. COPR repository mappings (scrcpy in setup_dev, yazi in setup_desktop_apps)
 #   2. COPR preview dependencies and enable safety
@@ -53,7 +53,7 @@ assert_contains() {
 }
 
 echo "================================================================"
-echo "TEST SUITE: COPR & Fonts Subsystem Audit (v9.0.0)"
+echo "TEST SUITE: COPR & Fonts Subsystem Audit (v10.0.0)"
 echo "Target: $SETUP_SCRIPT"
 echo "================================================================"
 
